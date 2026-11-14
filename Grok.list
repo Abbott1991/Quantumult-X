@@ -1,0 +1,15 @@
+# Grok / xAI 分流 (QX 格式)
+host-suffix, grok.com, Grok
+host-suffix, x.ai, Grok
+host-suffix, xai.com, Grok
+host-suffix, grokipedia.org, Grok
+host-keyword, grok, Grok
+# X / Twitter (网页版 Grok 与登录依赖)
+host-suffix, x.com, Grok
+host-suffix, twitter.com, Grok
+host-suffix, twimg.com, Grok
+host-suffix, t.co, Grok
+# Other associated domains
+host-suffix, statsigapi.net, Grok
+host-suffix, featuregates.org, Grok
+host-suffix, challenges.cloudflare.com, Grok
