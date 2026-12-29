@@ -19,10 +19,10 @@ Quantumult-X/
 │   └── jd/
 │       ├── jd_cookie_capture.js # 京东 Cookie 自动抓取
 │       └── jd_daily_qx.js       # 京东每日签到
-├── 节点/                        # 节点订阅（当前 QX 配置未引用）
+├── nodes/                       # 节点订阅（当前 QX 配置未引用）
 │   ├── VPN
 │   └── sub
-└── 配置/                        # 配置文件（当前 QX 配置未引用）
+└── config/                      # 配置文件（当前 QX 配置未引用）
     └── lanren
 ```
 
@@ -78,5 +78,5 @@ hostname = api.m.jd.com, me-api.jd.com
 
 - 仓库只放代码与规则，不放任何 Cookie / Token / 账号信息。
 - `jd_cookie_capture.js` 里 `QL_BASE` / `QL_TOKEN` 默认留空（纯 QX 本地模式）；要上传青龙请填在本地副本里，别提交回仓库。
-- `节点/`、`配置/` 下是 2023 年的节点订阅与配置文件，当前 QX 配置未引用；其中 `节点/VPN`、`节点/sub` 含节点订阅信息，公开仓库建议删除或移入私有仓库。
+- `nodes/`、`config/` 下是 2023 年的节点订阅与配置文件，当前 QX 配置未引用；其中 `nodes/VPN`、`nodes/sub` 含节点订阅信息，公开仓库建议删除或移入私有仓库。
 - 原 `Abbott1991/qx-scripts` 仓库已停止维护，待 QX 配置全部换到本仓库后可归档/删除。
