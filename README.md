@@ -3,13 +3,14 @@ Quantumult X 自用仓库（原 `qx-scripts` 已并入本仓库），按用途�
 ## 目录结构
 ```
 Quantumult-X/
+├── README.md                    # 仓库说明
 ├── rules/                       # 分流规则（filter_remote）
-│   ├── Claude.list
-│   ├── Grok.list
-│   └── openai.list
+│   ├── Claude.list              # Claude / Anthropic 相关域名分流
+│   ├── Grok.list                # Grok / xAI 及 X/Twitter 相关域名分流
+│   └── openai.list              # OpenAI / ChatGPT 相关域名分流
 ├── rewrite/                     # 重写规则（rewrite_remote）
-│   ├── Google.snippet
-│   └── Cubox_crack.snippet
+│   ├── Google.snippet           # Google 搜索重定向到 .com 域名
+│   └── Cubox_crack.snippet      # Cubox 恢复购买解锁 VIP
 ├── scripts/                     # QX 脚本（抓包 / 定时任务）
 │   ├── aliyun/
 │   │   └── aliyun_sign_qx.js    # 阿里云盘每日签到
@@ -21,11 +22,11 @@ Quantumult-X/
 │       ├── quark_show.js        # 查看已保存的夸克参数
 │       └── quark_sign_qx.js     # 夸克 QX 本地签到
 ├── nodes/                       # 节点订阅（当前 QX 配置未引用）
-│   ├── VPN
-│   └── sub
+│   ├── VPN                      # 旧版节点订阅文件（Base64，含节点信息）
+│   └── sub                      # 旧版节点订阅文件（Base64，含节点信息）
 └── config/                      # 配置文件
     ├── QX-latest.conf           # 最新公开版 QX 配置（已移除节点订阅和 p12）
-    └── lanren
+    └── lanren                   # 旧版 QX 配置（含节点订阅，当前 QX 配置未引用）
 ```
 ## QX 最新配置
 `config/QX-latest.conf`：已移除 `[server_remote]` 节点订阅和 `[mitm]` 的 `passphrase` / `p12` 证书信息。使用前请自行添加节点订阅，并在 QX 中生成并安装 MITM 证书。
@@ -35,16 +36,26 @@ https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/config/QX-latest.
 ```
 ## QX 配置引用
 ### 分流规则（filter_remote）
-```
-https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/rules/Claude.list, tag=Claude, force-policy=美国, update-interval=2592000, opt-parser=true, enabled=true
-https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/rules/Grok.list, tag=Grok, force-policy=美国, update-interval=-1, opt-parser=true, enabled=true
-https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/rules/openai.list, tag=OpenAI, force-policy=美国, update-interval=2592000, opt-parser=true, enabled=true
-```
+> 点击规则名称打开文件，长按名称可复制 Raw 链接（电脑端右键复制链接）。
+
+| 名称 | 描述 |
+| --- | --- |
+| [Claude.list](https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/rules/Claude.list) | Claude / Anthropic 相关域名分流 |
+| [Grok.list](https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/rules/Grok.list) | Grok / xAI 及 X/Twitter 相关域名分流 |
+| [openai.list](https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/rules/openai.list) | OpenAI / ChatGPT 相关域名分流 |
+
+QX 引用时在复制到的链接后追加参数，例如 `, tag=Claude, force-policy=美国, update-interval=2592000, opt-parser=true, enabled=true`。
+
 ### 重写规则（rewrite_remote）
-```
-https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/rewrite/Google.snippet, tag=Google跳转, update-interval=-1, opt-parser=true, enabled=true
-https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/rewrite/Cubox_crack.snippet, tag=Cubox解锁, update-interval=-1, opt-parser=true, enabled=true
-```
+> 点击规则名称打开文件，长按名称可复制 Raw 链接（电脑端右键复制链接）。
+
+| 名称 | 描述 |
+| --- | --- |
+| [Google.snippet](https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/rewrite/Google.snippet) | Google 搜索重定向到 .com 域名（如遇频繁跳转请禁用） |
+| [Cubox_crack.snippet](https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/rewrite/Cubox_crack.snippet) | Cubox 点击恢复购买解锁 VIP |
+
+QX 引用时在复制到的链接后追加参数，例如 `, tag=Google跳转, update-interval=-1, opt-parser=true, enabled=true`。
+
 ### 阿里云盘签到
 ```
 [rewrite_local]
