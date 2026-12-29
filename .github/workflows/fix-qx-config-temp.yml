@@ -14,7 +14,7 @@ jobs:
           fetch-depth: 0
       - name: Restore original and apply only JD task link
         run: |
-          git checkout 8fd838bc738c04656ac2918cf3f5d48df0739a80 -- config/QX-latest.conf
+          git show c712e7ffdc0a22ac9c2d1e3cacf18a356153c9b1^:config/QX-latest.conf > config/QX-latest.conf
           cat > /tmp/fix.py <<'PY'
 from pathlib import Path
 p = Path('config/QX-latest.conf')
