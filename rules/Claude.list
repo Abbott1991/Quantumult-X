@@ -1,0 +1,17 @@
+# Claude / Anthropic 分流 (QX 格式)
+host-suffix, claude.ai, Claude
+host-suffix, claude.com, Claude
+host-suffix, anthropic.com, Claude
+host-suffix, claudeusercontent.com, Claude
+host-suffix, clau.de, Claude
+host-keyword, anthropic, Claude
+# Other associated domains
+host-suffix, claudemcpclient.com, Claude
+host-suffix, claudeartifacts.com, Claude
+host-suffix, statsigapi.net, Claude
+host-suffix, featuregates.org, Claude
+host-suffix, segment.io, Claude
+host-suffix, intercom.io, Claude
+host-suffix, intercomcdn.com, Claude
+host-suffix, sentry.io, Claude
+host-suffix, challenges.cloudflare.com, Claude
