@@ -17,7 +17,7 @@ Quantumult-X/
 │   ├── jd/
 │   │   ├── jd_cookie_capture.js # 京东 Cookie 自动抓取
 │   │   ├── jd_daily_qx.js       # 京东每日签到
-│   │   └── jd_cookie_upload.js  # 京东 Cookie 补传青龙（公开模板，Token 留空）
+│   │   └── jd_cookie_upload.js  # 京东 Cookie 补传青龙（公开版，地址固定为家里青龙，Token 读 QX 本地偏好 jd_ql_token）
 │   └── quark/
 │       ├── quark_v5.js          # 夸克抓参数（公开版未填青龙 Token）
 │       ├── quark_show.js        # 查看已保存的夸克参数
@@ -73,15 +73,15 @@ hostname = auth.alipan.com, auth.aliyundrive.com
 ^https?:\/\/(api\.m|me-api)\.jd\.com\/ url script-request-header https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/scripts/jd/jd_cookie_capture.js
 [task_local]
 # 京东签到由青龙任务 id=3 运行，QX 本地版作为备用默认停用
-0,30 * * * * jd_cookie_upload.js, tag=京东Cookie补传, enabled=true
-event-network jd_cookie_upload.js, tag=京东Cookie补传-网络变化, enabled=true
+0,30 * * * * https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/scripts/jd/jd_cookie_upload.js?v=20261229, tag=京东Cookie补传, enabled=true
+event-network https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/scripts/jd/jd_cookie_upload.js?v=20261229, tag=京东Cookie补传-网络变化, enabled=true
 3 9 * * * https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/scripts/jd/jd_daily_qx.js, tag=京东每日签到（QX本地备用）, enabled=false
 38 2,15 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jd_dwapp.qx.js?v=v202611260704, tag=积分换话费, enabled=true
 [mitm]
 hostname = api.m.jd.com, me-api.jd.com
 ```
 
-用法：打开京东 App 自动抓 Cookie 并写入 QX 本地；把仓库里的 `scripts/jd/jd_cookie_upload.js` 复制一份到 QX 本地脚本目录，在本地副本填上自己的青龙 `QL_BASE` / `QL_TOKEN`（公开模板默认留空；带 Token 的版本不要上传公开仓库）。每 30 分钟或连上家里 Wi-Fi 时，自动把 Cookie 上传到青龙 `JD_COOKIE`（id=8）并触发青龙任务 id=3；不在家连不上青龙会静默，回家联网或下次任务自动重试。若不想用青龙，把 `jd_daily_qx.js` 任务改回 `enabled=true` 即可切回 QX 本地签到。
+用法：打开京东 App 自动抓 Cookie 并写入 QX 本地；`jd_cookie_upload.js` 由 QX 直接引用 GitHub Raw，脚本内置青龙地址 `http://192.168.100.1:5700`。Token 不写入公开仓库：首次把个人本地 `jd_set_token.js` 放进 QX 本地脚本目录并临时添加任务运行一次，把 Token 写入 QX 本地偏好 `jd_ql_token`（该文件含个人 Token，不要上传公开仓库，运行成功后删除临时任务行即可）。之后每 30 分钟或连上家里 Wi-Fi 时，自动把 Cookie 上传到青龙 `JD_COOKIE`（id=8）并触发青龙任务 id=3；不在家连不上青龙会静默，回家联网或下次任务自动重试。若不想用青龙，把 `jd_daily_qx.js` 任务改回 `enabled=true` 即可切回 QX 本地签到。
 > 「积分换话费」是第三方仓库 [xiaotaiye88/qx-jd-scripts](https://github.com/xiaotaiye88/qx-jd-scripts) 的 `jd_dwapp.qx.js`（上游 6dylan6/jdpro，入口：首页-赚话费），读的是 `jd_cookie_capture.js` 同步写入的 QX 本地键 `CookiesJD`（格式 `[{"cookie":"pt_key=...;pt_pin=...;"}]`），所以**不需要装 BoxJs**，也不用它的 Cookie 抓包重写。
 ### 夸克（QX 本地）
 ```
@@ -98,6 +98,6 @@ hostname = drive-member.quark.cn
 公开版的 `quark_v5.js` 未填 `QL_BASE` / `QL_TOKEN`，只保存本地参数；如需上传青龙，请填在自己的本地副本，不要提交回仓库。
 ## 注意
 - 仓库只放代码与规则，不放任何 Cookie / Token / 账号信息。
-- `jd_cookie_capture.js` 里 `QL_BASE` / `QL_TOKEN` 默认留空（纯 QX 本地模式）；要上传青龙请填在本地副本里，别提交回仓库。
+- `jd_cookie_upload.js` 公开版已内置青龙地址，Token 从 QX 本地偏好 `jd_ql_token` 读取；含 Token 的 `jd_set_token.js` 或本地副本不要提交回仓库。
 - `nodes/`、`config/lanren` 下是 2023 年的节点订阅与配置文件，当前 QX 配置未引用；其中 `nodes/VPN`、`nodes/sub` 含节点订阅信息，公开仓库建议删除或移入私有仓库。
 - 原 `Abbott1991/qx-scripts` 仓库已停止维护，待 QX 配置全部换到本仓库后可归档/删除。
