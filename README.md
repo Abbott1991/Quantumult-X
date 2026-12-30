@@ -25,9 +25,14 @@ Quantumult-X/
 ├── nodes/                       # 节点订阅（当前 QX 配置未引用）
 │   ├── VPN                      # 旧版节点订阅文件（Base64，含节点信息）
 │   └── sub                      # 旧版节点订阅文件（Base64，含节点信息）
-└── config/                      # 配置文件
-    ├── QX-latest.conf           # 最新公开版 QX 配置（已移除节点订阅和 p12）
-    └── lanren                   # 旧版 QX 配置（含节点订阅，当前 QX 配置未引用）
+├── config/                      # 配置文件
+│   ├── QX-latest.conf           # 最新公开版 QX 配置（已移除节点订阅和 p12）
+│   └── lanren                   # 旧版 QX 配置（含节点订阅，当前 QX 配置未引用）
+└── tools/                       # 工具（合并自 ClashVergeGlobalScript）
+    ├── GlobalScript.js          # Clash Verge 全局扩展脚本
+    ├── GlobalScript 带教程注释版.js # 带教程注释的版本
+    ├── README.md                # Clash Verge 安装与配置教程
+    └── images/                  # 教程配图
 ```
 ## QX 最新配置
 `config/QX-latest.conf`：已移除 `[server_remote]` 节点订阅和 `[mitm]` 的 `passphrase` / `p12` 证书信息。使用前请自行添加节点订阅，并在 QX 中生成并安装 MITM 证书。
@@ -96,6 +101,14 @@ event-network https://raw.githubusercontent.com/Abbott1991/Quantumult-X/main/scr
 hostname = drive-member.quark.cn
 ```
 公开版的 `quark_v5.js` 未填 `QL_BASE` / `QL_TOKEN`，只保存本地参数；如需上传青龙，请填在自己的本地副本，不要提交回仓库。
+
+## 工具（tools/）
+Clash Verge 全局扩展脚本（原 [Abbott1991/ClashVergeGlobalScript](https://github.com/Abbott1991/ClashVergeGlobalScript) 仓库已合并到 `tools/`）：
+
+- `tools/GlobalScript.js`：全局扩展脚本
+- `tools/GlobalScript 带教程注释版.js`：带教程注释的版本
+- `tools/README.md`：Clash Verge 安装与配置教程（配图在 `tools/images/`）
+
 ## 注意
 - 仓库只放代码与规则，不放任何 Cookie / Token / 账号信息。
 - `jd_cookie_upload.js` 公开版已内置青龙地址，Token 从 QX 本地偏好 `jd_ql_token` 读取；含 Token 的 `jd_set_token.js` 或本地副本不要提交回仓库。
