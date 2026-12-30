@@ -29,6 +29,7 @@ Quantumult-X/
 │   ├── QX-latest.conf           # 最新公开版 QX 配置（已移除节点订阅和 p12）
 │   └── lanren                   # 旧版 QX 配置（含节点订阅，当前 QX 配置未引用）
 └── tools/                       # 工具
+    ├── README.md                # 工具目录说明
     └── ClashVerge/              # Clash Verge 全局扩展脚本（合并自 ClashVergeGlobalScript）
         ├── GlobalScript.js      # 全局扩展脚本
         ├── GlobalScript 带教程注释版.js # 带教程注释的版本
