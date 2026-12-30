@@ -28,6 +28,14 @@ Quantumult-X/
 ├── config/                      # 配置文件
 │   ├── QX-latest.conf           # 最新公开版 QX 配置（已移除节点订阅和 p12）
 │   └── lanren                   # 旧版 QX 配置（含节点订阅，当前 QX 配置未引用）
+├── docs/                        # 资料
+│   ├── README.md                # 资料目录说明
+│   └── 左耳朵/                  # 左耳朵（迁移自 haoel.github.io）
+│       ├── README.md
+│       ├── _config.yml
+│       ├── images/
+│       ├── scripts/
+│       └── .github/workflows/shellcheck.yml
 └── tools/                       # 工具
     ├── README.md                # 工具目录说明
     └── ClashVerge/              # Clash Verge 全局扩展脚本（合并自 ClashVergeGlobalScript）
@@ -111,6 +119,10 @@ Clash Verge 全局扩展脚本（原 [Abbott1991/ClashVergeGlobalScript](https:/
 - `tools/ClashVerge/GlobalScript.js`：全局扩展脚本
 - `tools/ClashVerge/GlobalScript 带教程注释版.js`：带教程注释的版本
 - `tools/ClashVerge/README.md`：Clash Verge 安装与配置教程（配图在 `tools/ClashVerge/images/`）
+
+## 资料（docs/）
+### 左耳朵
+原 [Abbott1991/haoel.github.io](https://github.com/Abbott1991/haoel.github.io) 项目已迁移到 `docs/左耳朵/`（保留原项目全部文件：README、_config.yml、images/、scripts/、.github/）。
 
 ## 注意
 - 仓库只放代码与规则，不放任何 Cookie / Token / 账号信息。
